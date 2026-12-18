@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surma × fastrr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7EF;--bg2:#F6F0E4;--card:#FFFDF8;--card2:#F4EDDF;--line:#E7DCC8;--ink:#2B231E;--muted:#6B5F55;--gold:#A8581C;--gold2:#8E4A16;--rose:#7C9A72;--plum:#3B2A20;--green:#3E8A5E;--amber:#B07A12;--red:#B4452F;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 600px at 85% -10%,rgba(240,200,110,.25),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(124,154,114,.18),transparent 60%);z-index:-1}
+h1,h2,h3,h4.f{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.005em;line-height:1.08}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:12px;z-index:50;margin:12px auto 0;max-width:1180px;padding:0 24px}
+.nbar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,253,248,.88);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 22px}
+.logo{flex:none;font-family:"Fraunces",serif;font-weight:700;font-size:22px;letter-spacing:.14em}
+.logo i{font-style:normal;color:var(--gold);margin:0 6px;letter-spacing:0}
+.logo span{letter-spacing:0;font-weight:600}
+nav ul{display:flex;list-style:none;gap:2px;flex-wrap:wrap}
+nav li a{display:block;padding:7px 12px;border-radius:999px;font-size:13.5px;color:var(--muted);text-decoration:none;font-weight:500}
+nav li a:hover{background:var(--card2);color:var(--ink)}
+.eyeb{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hero{padding:70px 0 40px}
+.hero h1{font-size:clamp(44px,6vw,78px);max-width:960px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.lede{font-size:18.5px;color:var(--muted);max-width:860px;margin-top:22px}
+.lede b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:34px;color:var(--gold2);line-height:1.05;font-weight:700}
+.stat span{font-size:13px;color:var(--muted)}
+section.band{padding:80px 0 8px}
+.sec{max-width:840px;margin-bottom:30px}
+.sec h2{font-size:clamp(34px,4.2vw,54px)}
+.sec h2 em{font-style:italic;color:var(--gold2)}
+.sec p{color:var(--muted);font-size:17px;margin-top:12px}
+/* gaps */
+.gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.gap .n{font-family:"Fraunces",serif;font-size:36px;color:var(--gold);line-height:1}
+.gap h3{font-size:23px;margin:10px 0 8px}
+.gap p{font-size:14.5px;color:var(--muted)}
+.gap .fx{margin-top:12px;font-size:13px;color:var(--gold2);font-weight:600}
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.tab{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;transition:.15s}
+.tab:hover{border-color:#CDBFA6}
+.tab.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(168,88,28,.12)}
+.av{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:24px;color:#fff;flex:none}
+.tab b{display:block;font-size:15px}
+.tab small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block}
+.persona{display:none}.persona.on{display:block}
+.phead{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:28px 30px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-bottom:14px}
+.phead h3{font-size:44px}
+.phead .tag{font-size:22px;color:var(--ink);margin-top:6px;font-family:"Fraunces",serif;font-style:italic;opacity:.9}
+.phead .role{font-size:13.5px;color:var(--muted);margin-top:12px}
+.phead .quote{margin-top:16px;border-left:2px solid var(--gold);padding-left:14px;font-family:"Fraunces",serif;font-size:20px;color:var(--gold2)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;align-content:start}
+.facts h5{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.facts p{font-size:14px}
+.frames{display:grid;gap:14px}
+.frame{display:grid;grid-template-columns:100px 1fr 340px;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
+.when{border-radius:16px;padding:14px 12px;color:#fff}
+.when b{display:block;font-family:"Fraunces",serif;font-size:36px;line-height:1}
+.when span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;margin-top:8px;text-transform:uppercase;opacity:.95}
+.when small{display:block;font-size:12px;opacity:.8;margin-top:4px}
+.frame h4{font-family:"Fraunces",serif;font-size:28px;line-height:1.15;font-weight:600}
+.scene{color:#4A3F37;font-size:15px;margin-top:8px}
+.q{margin-top:12px;background:var(--card2);border-radius:12px;padding:10px 14px;font-family:"Fraunces",serif;font-style:italic;font-size:18px;color:var(--gold2)}
+.prods{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.prods span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.prods span:first-child{background:var(--gold);color:#FFFDF8;border-color:var(--gold)}
+.why{margin-top:12px;display:grid;gap:6px}
+.why p{font-size:13.5px;color:var(--muted);padding-left:12px;border-left:2px solid var(--line)}
+.why p b{color:var(--ink)}
+/* mocks */
+.mock{background:#F1EADC;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.dev{background:#FBF7F2;color:#1E1620;border-radius:14px;padding:14px;font-size:13px}
+.dev h5{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8A7A88;margin-bottom:10px;display:flex;justify-content:space-between}
+.kv{display:grid;grid-template-columns:78px 1fr;gap:6px 10px;font-size:12.5px}
+.kv dt{color:#8A7A88;font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+.kv dd{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.tags span{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F6EBDD;color:#C9883E}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid #E7DDE3;border-radius:10px;margin-top:6px}
+.opt b{font-size:13px}
+.opt small{display:block;color:#7D6F7B;font-size:11.5px}
+.opt.sel{border-color:#1E1620;box-shadow:inset 0 0 0 1px #1E1620}
+.opt.off{opacity:.45}
+.chip{font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.chip.g{background:#E3F4EC;color:#1F8A5B}.chip.a{background:#FBF0D8;color:#A27312}.chip.r{background:#FBE5E1;color:#B74131}.chip.n{background:#EFEAEE;color:#7D6F7B}
+.tot{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
+.chat .row{display:flex;margin-top:6px}
+.chat .row.o{justify-content:flex-end}
+.chat .b{max-width:85%;padding:8px 11px;border-radius:12px;font-size:12.5px}
+.chat .o .b{background:#3B2A20;color:#F4ECE4;border-bottom-right-radius:4px}
+.chat .i .b{background:#F3E9DD;border-bottom-left-radius:4px}
+.chat .i .b em{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;color:#A27312;margin-bottom:2px}
+.wa{background:#E9F6EE;color:#1E1620;border-radius:14px;padding:12px}
+.wa .hd{font-size:12px;font-weight:700;color:#0E6E45;display:flex;justify-content:space-between;margin-bottom:8px}
+.wa .msg{background:#fff;border-radius:12px;padding:10px 12px;font-size:12.8px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.wa .btns{display:grid;gap:4px;margin-top:6px}
+.wa .btns span{background:#fff;border-radius:10px;padding:7px;text-align:center;color:#1A73E8;font-weight:600;font-size:12.5px}
+.seq .st{display:grid;grid-template-columns:54px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #EFE7EC;font-size:12px}
+.seq .st:first-of-type{border-top:0}
+.seq .st b{font-size:11.5px;color:#8A7A88}
+.seq .st small{display:block;color:#7D6F7B;font-size:11px}
+.reel{border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#C9883E,#7A4A22 60%,#3B2A20);color:#fff;padding:14px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.reel .h{font-size:11.5px;font-weight:600;opacity:.85}
+.reel .t{font-family:"Fraunces",serif;font-size:28px;line-height:1.05}
+.reel .cta{background:#fff;color:#1E1620;border-radius:8px;padding:7px;text-align:center;font-weight:700;font-size:12px}
+.big{background:linear-gradient(135deg,var(--plum),#7A4A22);border:1px solid #7A4A22;border-radius:14px;padding:14px 16px}
+.big b{font-family:"Fraunces",serif;font-size:30px;display:block;line-height:1.05;color:var(--gold2)}
+.big span{font-size:12.5px;color:#4A3F37}
+/* signals */
+.tagwall{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tg h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.tg p{display:flex;flex-wrap:wrap;gap:6px}
+.tg p span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+/* lanes */
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lane{border-radius:var(--r);padding:22px;background:var(--card);border:1px solid var(--line);border-top:4px solid}
+.lane h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.lane h3{font-size:26px;margin:6px 0 8px}
+.lane p{font-size:14.5px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.pill.x{text-decoration:line-through;opacity:.5}
+.rules{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rule{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:16px}
+.rule h4{font-size:15px;margin-bottom:4px;color:var(--gold2)}
+.rule p{font-size:13.5px;color:var(--muted)}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.cm .w{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.cm h4{font-family:"Fraunces",serif;font-size:22px;margin:4px 0 6px;font-weight:600}
+.cm p{font-size:13px;color:var(--muted)}
+.cm .ch{margin-top:10px;font-size:11.5px;color:var(--gold2);font-weight:600}
+/* table */
+.tblw{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--card2);padding:13px 15px;border-bottom:1px solid var(--line)}
+td{padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top;color:#4A3F37}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pf{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pf b{font-family:"Fraunces",serif;font-size:34px;color:var(--gold2);display:block;line-height:1.05;font-weight:700}
+.pf h4{font-size:14px;margin-top:6px}
+.pf p{font-size:13px;color:var(--muted);margin-top:4px}
+.cta{background:linear-gradient(135deg,#3B2A20,#1D1621);border:1px solid #3B2A20;border-radius:30px;padding:40px;margin-top:8px}
+.cta h2{font-size:clamp(34px,4vw,52px)}
+.cta h2 em{font-style:italic;color:var(--gold2)}
+.cta p.l{color:#4A3F37;font-size:17px;margin-top:12px;max-width:760px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.steps div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
+.steps span{font-family:"Fraunces",serif;font-size:32px;color:var(--gold)}
+.steps h3{font-size:23px;margin:2px 0 6px}
+.steps p{font-size:14px;color:#4A3F37}
+footer{padding:40px 0 60px;color:var(--muted);font-size:12.5px}
+footer p+p{margin-top:8px}
+@media(max-width:980px){
+ nav ul{display:none}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .gaps,.tabs,.phead,.tagwall,.lanes,.rules,.cal,.proof,.steps{grid-template-columns:1fr}
+ .frame{grid-template-columns:1fr}
+ .when{display:flex;gap:12px;align-items:baseline}
+}
+
+.hero h1 em,.sec h2 em{color:var(--gold)}
+.stat b,.pf b{color:var(--gold)}
+.big{background:linear-gradient(135deg,#7A4A22,#3B2A20)!important;border-color:#7A4A22!important}
+.big b{color:#F6D9A8!important}.big span{color:#EADFD2!important}
+.cta{background:#3B2A20!important;border:0!important;color:#FBF7EF}
+.cta h2 em{color:#F6D9A8!important}.cta .eyeb{color:#F6D9A8!important}
+.cta p.l{color:#EADFD2!important}.steps p{color:#EADFD2!important}.steps span{color:#F6D9A8!important}
+.phead .quote{color:var(--gold)!important}
+.q{color:var(--gold2)!important}
+.prods span:first-child{color:#FFFDF8!important}
+.tab.on{border-color:var(--gold)!important}
+.chat .o .b{color:#FBF7EF}
+.mock{border-color:var(--line)}
+.dev{border:1px solid #E7DCC8}
+td{color:#4A3F37}
+h1,h2,h3,h4.f,.frame h4,.cm h4,.phead h3{font-weight:600}
+</style>
+</head>
+<body>
+<nav><div class="nbar"><div class="logo">SURMA<i>×</i><span>fastrr</span></div>
+<ul>
+<li><a href="#gaps">The gaps</a></li>
+<li><a href="#shoppers">Three women</a></li>
+<li><a href="#signals">Signals</a></li>
+<li><a href="#soldout">Sold-out demand</a></li>
+<li><a href="#cod">COD + returns</a></li>
+<li><a href="#suite">The suite</a></li>
+<li><a href="#demo">Next step</a></li>
+</ul></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="eyeb">A proposal for Surma · December 2026</span>
+<h1>Everyday beautiful, <em>every time</em> she comes back.</h1>
+<p class="lede">Surma’s co-ord sets sell out, get worn to work, and get washed again and again. The hard parts happen around them: Instagram visitors who leave without a name, waitlists with nowhere to go, COD orders and returns that eat into free shipping, and loyal buyers who miss the next drop. fastrr closes each of those gaps. Three women show how: <b>Aditi, a product manager in Bengaluru</b>; <b>Kavya, a first-time COD buyer in Indore</b>; and <b>Meera, a Surma regular in Delhi</b>.</p>
+<div class="stats">
+ <div class="stat"><b>45–55%</b><span>of anonymous visitors identified</span></div>
+ <div class="stat"><b>26+</b><span>buyer tags per shopper</span></div>
+ <div class="stat"><b>98%</b><span>accurate delivery dates</span></div>
+ <div class="stat"><b>Up to 30%</b><span>lower RTO and better conversion</span></div>
+ <div class="stat"><b>10–12%</b><span>of revenue from Engage at one brand</span></div>
+</div>
+</div></header>
+
+<section class="band" id="gaps"><div class="wrap">
+<div class="sec"><span class="eyeb">Where it leaks</span><h2>Four gaps behind <em>a sold-out</em> collection.</h2></div>
+<div class="gaps">
+ <div class="gap"><div class="n">01</div><h3>Sold-out demand, lost</h3><p>Every featured design shows sold out. Without a one-tap waitlist, that demand leaves and doesn’t come back.</p><div class="fx">→ Identify + back-in-stock</div></div>
+ <div class="gap"><div class="n">02</div><h3>Instagram visitors, no names</h3><p>Most first visits come from a reel and leave before any sign-up.</p><div class="fx">→ Identify + Signals</div></div>
+ <div class="gap"><div class="n">03</div><h3>Free shipping, both ways</h3><p>Free shipping, COD and 10-day returns are great for her, and expensive when an order is refused or sent back.</p><div class="fx">→ Checkout + RTO rules</div></div>
+ <div class="gap"><div class="n">04</div><h3>Regulars miss the drop</h3><p>Loyal buyers hear about a new design after it’s gone.</p><div class="fx">→ Engage early access</div></div>
+</div>
+</div></section>
+
+<section class="band" id="shoppers"><div class="wrap">
+<div class="sec"><span class="eyeb">Storyboard</span><h2>Three women, <em>one wardrobe</em> each.</h2><p>Pick one to follow her journey from first visit to her next order.</p></div>
+<div class="tabs">
+ <button class="tab on" data-k="aditi" onclick="show('aditi')"><span class="av" style="background:#C9883E">A</span><span><b>Aditi, 29 · Bengaluru</b><small>Wants a sold-out set for work</small></span></button>
+ <button class="tab" data-k="kavya" onclick="show('kavya')"><span class="av" style="background:#7C9A72">K</span><span><b>Kavya, 34 · Indore</b><small>First order · COD · unsure of size</small></span></button>
+ <button class="tab" data-k="meera" onclick="show('meera')"><span class="av" style="background:#8E5A7A">M</span><span><b>Meera, 41 · Delhi</b><small>Surma regular · never misses a drop</small></span></button>
+</div>
+
+<!-- ADITI -->
+<div class="persona on" id="p-aditi">
+ <div class="phead"><div><h3>Aditi, 29.</h3><p class="tag">Wants one set she can wear to a client meeting and still be comfortable at 7 pm.</p><p class="role">Product manager · Bengaluru · first visit from an Instagram reel · usually pays UPI</p><p class="quote">“The butter yellow one. Of course it’s sold out.”</p></div>
+ <div class="facts"><div><h5>Signals</h5><p>Workwear · premium casual · prepaid</p></div><div><h5>Wants</h5><p>Paper Clip Kurta Set</p></div><div><h5>Status</h5><p>Sold out in her size</p></div><div><h5>Active</h5><p>Weekday evenings</p></div></div></div>
+ <div class="frames">
+  <div class="frame"><div class="when" style="background:#C9883E"><b>01</b><span>Tue 21:15</span><small>From a reel</small></div>
+   <div><h4>Recognised before she signs up.</h4><p class="scene">Aditi taps through from a reel to the Paper Clip Kurta Set and two other designs. She doesn’t sign up. Identify recognises her, and Signals tags her as a prepaid workwear buyer who shops on weekday evenings.</p>
+   <div class="q">“This is exactly what I wanted for office.”</div>
+   <div class="prods"><span>fastrr Identify</span><span>fastrr Signals</span></div>
+   <div class="why"><p><b>45–55% of anonymous visitors identified.</b> Instagram traffic becomes shoppers Surma can reach again.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Session · no login <span>Identified</span></h5><dl class="kv"><dt>source</dt><dd>Instagram reel</dd><dt>pages</dt><dd>Paper Clip · Sunday Paper · Off Duty</dd><dt>active</dt><dd>21:00–22:30</dd><dt>match</dt><dd>Aditi · Bengaluru 560102</dd></dl><div class="tags"><span>Workwear</span><span>Premium casual</span><span>Prepaid</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#C9883E"><b>02</b><span>Tue 21:18</span><small>Sold out</small></div>
+   <div><h4>Sold out isn’t a dead end anymore.</h4><p class="scene">Her size is sold out. Because Identify already has her number, “Notify me on WhatsApp” takes one tap, and she sees the designs most like it that are in stock.</p>
+   <div class="q">“Tell me the second it’s back.”</div>
+   <div class="prods"><span>Back-in-stock</span><span>fastrr Engage</span></div>
+   <div class="why"><p><b>Waitlist by size, captured.</b> Surma sees exactly how many people want each design in each size before restocking.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Paper Clip Kurta Set · ₹3,290 <span>Size M</span></h5><div class="opt off"><div><b>Add to cart</b><small>Sold out in M</small></div><span class="chip n">Sold out</span></div><div class="opt sel"><div><b>Notify me on WhatsApp</b><small>+91 98XXXXXX12 · already filled</small></div><span class="chip g">1 tap</span></div><div class="opt"><div><b>In stock now: Sunday Paper Co-ord</b><small>Quiet Teal · ₹3,190</small></div></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#C9883E"><b>03</b><span>21:00</span><small>Restock day</small></div>
+   <div><h4>Back in her size, at her hour.</h4><p class="scene">On restock day, waitlisted shoppers hear first, timed to when each one usually shops. Aditi gets it at 9 pm, with the delivery date for her pin code.</p>
+   <div class="q">“Ordering before it goes again.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>EDD · 98% accurate</span></div>
+   <div class="why"><p><b>Waitlist first, everyone else after.</b> Restocks sell to the people who already asked.</p></div></div>
+   <div class="mock"><div class="wa"><div class="hd"><span>Surma</span><span>✓ Verified</span></div><div class="msg">Hi Aditi, the Paper Clip Kurta Set is back in M 💛 Order tonight and it reaches Bengaluru by Friday.</div><div class="btns"><span>Buy now</span><span>See matching pants</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#C9883E"><b>04</b><span>21:02</span><small>Checkout</small></div>
+   <div><h4>One minute to checkout, then the app.</h4><p class="scene">Address pre-filled, UPI in one tap. After she pays, Engage invites her to the Surma app for an extra 5% on her next order.</p>
+   <div class="q">“Extra 5% on the app? Downloading.”</div>
+   <div class="prods"><span>fastrr Checkout</span><span>App nudge</span></div>
+   <div class="why"><p><b>98% address pre-fill.</b> The sale lands fast, and the app becomes her next channel.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Payment <span>Low risk</span></h5><div class="tot"><span>Paper Clip Kurta Set</span><span>₹3,290</span></div>
+    <div class="opt sel"><div><b>UPI</b><small>One tap</small></div><span class="chip g">Chosen</span></div>
+    <div class="opt"><div><b>Cash on Delivery</b><small>Available for you</small></div></div>
+    <div class="tot" style="margin-top:10px;font-size:12px;font-weight:600"><span>Free shipping · delivery by</span><span>Fri</span></div></div></div></div>
+ </div>
+</div>
+
+<!-- KAVYA -->
+<div class="persona" id="p-kavya">
+ <div class="phead"><div><h3>Kavya, 34.</h3><p class="tag">Loves the colours. Not sure about the size. Doesn’t prepay for clothes she hasn’t touched.</p><p class="role">School teacher · Indore · first order with Surma · pays COD</p><p class="quote">“What if it doesn’t fit? Can I just pay when it comes?”</p></div>
+ <div class="facts"><div><h5>Signals</h5><p>COD preferred · first order · size-unsure</p></div><div><h5>Cart</h5><p>Masala Chai Co-Ord Set · ₹3,850</p></div><div><h5>Network history</h5><p>A few COD refusals</p></div><div><h5>Risk</h5><p>Medium</p></div></div></div>
+ <div class="frames">
+  <div class="frame"><div class="when" style="background:#7C9A72"><b>01</b><span>Sun 16:00</span><small>Questions</small></div>
+   <div><h4>Size doubts, answered before she orders.</h4><p class="scene">Kavya asks Assist about the fit and fabric. It answers from Surma’s own size guide and product details, and reminds her about the 10-day exchange.</p>
+   <div class="q">“Okay, M it is. And I can exchange.”</div>
+   <div class="prods"><span>fastrr Assist</span></div>
+   <div class="why"><p><b>Right size first time.</b> Fewer exchanges and returns on free shipping.</p></div></div>
+   <div class="mock"><div class="dev chat"><h5>Surma · Assist <span>online</span></h5>
+    <div class="row o"><div class="b">I’m usually M in kurtas. Is this a relaxed fit?</div></div>
+    <div class="row i"><div class="b"><em>ASSIST</em>Here’s the size guide for the Masala Chai set. If it doesn’t fit, you can exchange it within 10 days.</div></div>
+    <div class="row o"><div class="b">ok, M</div></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#7C9A72"><b>02</b><span>Sun 16:06</span><small>Checkout</small></div>
+   <div><h4>No full COD, but still a way to buy.</h4><p class="scene">She’s scored medium risk: first order, a few COD refusals elsewhere. Full COD is hidden. She sees UPI, Partial COD and Pay After Delivery, and picks Partial COD.</p>
+   <div class="q">“A small amount now, rest on delivery. Fine.”</div>
+   <div class="prods"><span>fastrr Checkout</span><span>RTO risk score</span><span>Partial COD</span></div>
+   <div class="why"><p><b>Up to 30% lower RTO.</b> A committed first order, instead of a free-shipping COD that might be refused.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Payment <span>Medium risk</span></h5><div class="tot"><span>Masala Chai Co-Ord Set</span><span>₹3,850</span></div>
+    <div class="opt"><div><b>UPI</b><small>Pay in full now</small></div></div>
+    <div class="opt sel"><div><b>Partial COD</b><small>Part now · rest on delivery</small></div><span class="chip a">Chosen</span></div>
+    <div class="opt"><div><b>Pay After Delivery</b><small>Commit now, pay once delivered</small></div></div>
+    <div class="opt off"><div><b>Cash on Delivery</b><small>Not available for this order</small></div><span class="chip n">Hidden</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#7C9A72"><b>03</b><span>Mon 10:00</span><small>Confirm</small></div>
+   <div><h4>Confirmed and corrected before it ships.</h4><p class="scene">WhatsApp asks her to confirm the order and add a landmark. The corrected address goes on the label.</p>
+   <div class="q">“Near the Rajwada side gate.”</div>
+   <div class="prods"><span>Order confirmation</span><span>Address check</span></div>
+   <div class="why"><p><b>Fewer failed deliveries.</b> A confirmed order and a clear address cut RTO most.</p></div></div>
+   <div class="mock"><div class="wa"><div class="hd"><span>Surma</span><span>✓ Verified</span></div><div class="msg">Hi Kavya, thank you for your first Surma order 🤎 Please confirm, and add a landmark so it reaches you smoothly.</div><div class="btns"><span>Confirm order</span><span>Add landmark</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#7C9A72"><b>04</b><span>Day 5</span><small>After delivery</small></div>
+   <div><h4>If it doesn’t fit, an exchange, not a refund.</h4><p class="scene">Two days after delivery, Engage checks the fit. If it’s off, it offers a one-tap exchange for another size, keeping the sale with Surma.</p>
+   <div class="q">“Fits perfectly, actually.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Fit check</span></div>
+   <div class="why"><p><b>Exchanges over refunds.</b> Revenue stays, and Surma learns how each design fits.</p></div></div>
+   <div class="mock"><div class="big"><b>COD → delivered</b><span>a first order kept, without full-COD risk</span></div></div></div>
+ </div>
+</div>
+
+<!-- MEERA -->
+<div class="persona" id="p-meera">
+ <div class="phead"><div><h3>Meera, 41.</h3><p class="tag">Owns four Surma sets. Found out about the last drop after it sold out.</p><p class="role">Architect · Delhi · repeat buyer · prepaid · shops on weekend mornings</p><p class="quote">“Why do I always hear about it too late?”</p></div>
+ <div class="facts"><div><h5>Signals</h5><p>Loyal · full-price · weekend mornings</p></div><div><h5>Owns</h5><p>4 sets, mostly earthy tones</p></div><div><h5>Likes</h5><p>Short kurta sets, barrel pants</p></div><div><h5>Gifts</h5><p>Sometimes, to her sister</p></div></div></div>
+ <div class="frames">
+  <div class="frame"><div class="when" style="background:#8E5A7A"><b>01</b><span>Fri 20:00</span><small>Early access</small></div>
+   <div><h4>The drop reaches her first.</h4><p class="scene">Signals tags Meera as a loyal, full-price buyer of earthy tones. The night before a new design goes live, she gets early access on WhatsApp.</p>
+   <div class="q">“Finally, I’m first for once.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>fastrr Signals</span></div>
+   <div class="why"><p><b>Loyalists before the crowd.</b> The best customers buy at full price before sizes run out.</p></div></div>
+   <div class="mock"><div class="wa"><div class="hd"><span>Surma</span><span>✓ Verified</span></div><div class="msg">Hi Meera, you’re on our early list 🤎 The new caramel short kurta set goes live tomorrow. You can shop it tonight.</div><div class="btns"><span>Shop early</span><span>Remind me at 10 am</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#8E5A7A"><b>02</b><span>Fri 20:05</span><small>Complete the set</small></div>
+   <div><h4>Complete the look she already owns.</h4><p class="scene">Signals knows she bought a kurta set without the pants last time. Engage suggests the matching barrel pants alongside the new drop.</p>
+   <div class="q">“Oh, the pants too.”</div>
+   <div class="prods"><span>fastrr Signals</span><span>Cross-sell</span></div>
+   <div class="why"><p><b>Bigger baskets from loyal buyers.</b> Based on what she owns, not a generic “you may also like”.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Meera’s wardrobe <span>Signals</span></h5><dl class="kv"><dt>owns</dt><dd>4 sets · earthy tones</dd><dt>missing</dt><dd>Matching pants for 1 set</dd><dt>next</dt><dd>New drop + pants</dd></dl><div class="tags"><span>Loyal</span><span>Full-price</span><span>Weekend mornings</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#8E5A7A"><b>03</b><span>Fri 20:07</span><small>Checkout</small></div>
+   <div><h4>A repeat order in three taps.</h4><p class="scene">Saved address, saved payment and a delivery date for her pin code. She adds a gift card for her sister’s birthday.</p>
+   <div class="q">“And one for Ritu.”</div>
+   <div class="prods"><span>fastrr Checkout</span><span>Quick Pay</span></div>
+   <div class="why"><p><b>Up to 30% better conversion.</b> Loyal buyers shouldn’t have to type anything.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Payment <span>Repeat buyer</span></h5><div class="tot"><span>New set + pants + gift card</span><span>₹[cart]</span></div>
+    <div class="opt sel"><div><b>Card · Quick Pay</b><small>Saved</small></div><span class="chip g">Chosen</span></div>
+    <div class="opt"><div><b>UPI</b><small>One tap</small></div></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#8E5A7A"><b>04</b><span>Next season</span><small>Loyalty</small></div>
+   <div><h4>Her sister becomes a Surma customer too.</h4><p class="scene">When Meera’s sister redeems the gift card, Identify links her as a new shopper, and her own journey starts.</p>
+   <div class="q">“Okay, now I get why Meera loves it.”</div>
+   <div class="prods"><span>fastrr Identify</span><span>fastrr Engage</span></div>
+   <div class="why"><p><b>One loyal buyer brings the next.</b> Gift cards become new customers Surma can reach.</p></div></div>
+   <div class="mock"><div class="big"><b>1 regular → 2</b><span>loyal buyer plus a new one (illustrative)</span></div></div></div>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="signals"><div class="wrap">
+<div class="sec"><span class="eyeb">fastrr Signals</span><h2>Know who’s shopping <em>before they sign up.</em></h2><p>26+ buyer tags on every identified visitor, built from behaviour across the network. Examples for Surma:</p></div>
+<div class="tagwall">
+ <div class="tg"><h4>Occasion · decides the story</h4><p><span>Workwear</span><span>Weekend casual</span><span>Travel</span><span>Gifting</span></p></div>
+ <div class="tg"><h4>Taste · decides the design</h4><p><span>Earthy tones</span><span>Pastels</span><span>Short kurta sets</span><span>Pants buyer</span></p></div>
+ <div class="tg"><h4>Stage · decides the offer</h4><p><span>First-time</span><span>Repeat</span><span>Loyal full-price</span><span>Lapsed</span></p></div>
+ <div class="tg"><h4>Waitlist · decides the restock</h4><p><span>Waiting by design</span><span>Waiting by size</span><span>Similar-style open</span></p></div>
+ <div class="tg"><h4>Time · decides when</h4><p><span>Weekday evening</span><span>Weekend morning</span><span>Payday</span></p></div>
+ <div class="tg"><h4>Payment · decides checkout</h4><p><span>Prepaid</span><span>COD preferred</span><span>High RTO risk</span><span>Exchange-prone</span></p></div>
+</div>
+<p class="note">Tag names are illustrative; live tags come from fastrr’s buyer-tag library and Surma’s own data.</p>
+</div></section>
+
+<section class="band" id="soldout"><div class="wrap">
+<div class="sec"><span class="eyeb">Sold-out demand</span><h2>Turn “sold out” into <em>a waitlist that buys.</em></h2><p>Each trigger gets a different message by segment, and every journey stops the moment she orders.</p></div>
+<div class="tblw"><table><thead><tr><th>Trigger</th><th>Segment (tags)</th><th>First touch</th><th>Message leads with</th><th>Then</th></tr></thead><tbody>
+<tr><td>Back in stock</td><td>Waitlist · her size</td><td>Restock day, at her usual hour</td><td>“Back in your size”, with delivery date</td><td>Matching pants</td></tr>
+<tr><td>Sold out, still out</td><td>Waitlist · similar-style open</td><td>Next evening</td><td>The in-stock designs closest to it</td><td>Keep her on the waitlist</td></tr>
+<tr><td>New drop</td><td>Loyal · full-price</td><td>Night before launch</td><td>Early access</td><td>Reminder at launch</td></tr>
+<tr><td>Cart left</td><td>Size-unsure</td><td>30 minutes</td><td>Size guide + 10-day exchange</td><td>Assist for fit questions</td></tr>
+<tr><td>Cart left</td><td>COD preferred</td><td>1 hour</td><td>Delivery date and payment options</td><td>WhatsApp → email → Meta</td></tr>
+<tr><td>Gone quiet</td><td>Lapsed regular</td><td>Her usual day</td><td>New designs in her colours</td><td>App invite, extra 5%</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="cod"><div class="wrap">
+<div class="sec"><span class="eyeb">Checkout + RTO</span><h2>Free shipping is generous. <em>Make it safe.</em></h2><p>Surma pays for shipping both ways, so every refused COD order and avoidable return costs twice. Each shopper sees options based on her risk score and Surma’s rules.</p></div>
+<div class="lanes">
+ <div class="lane" style="border-top-color:var(--green)"><h4 style="color:var(--green)">Low risk</h4><h3>Everything open</h3><p>Repeat buyers and clean delivery records.</p><div class="pills"><span class="pill">Prepaid</span><span class="pill">COD</span><span class="pill">Partial COD</span><span class="pill">Pay After Delivery</span></div></div>
+ <div class="lane" style="border-top-color:var(--amber)"><h4 style="color:var(--amber)">Medium / first order</h4><h3>Commit first</h3><p>Thin history or a few past refusals.</p><div class="pills"><span class="pill">Prepaid</span><span class="pill">Partial COD</span><span class="pill">Pay After Delivery</span><span class="pill x">COD</span></div></div>
+ <div class="lane" style="border-top-color:var(--red)"><h4 style="color:var(--red)">High risk</h4><h3>No cash at the door</h3><p>Repeated refusals or bad addresses across the network.</p><div class="pills"><span class="pill">Prepaid</span><span class="pill">Partial COD</span><span class="pill x">COD</span></div></div>
+</div>
+<div class="rules">
+ <div class="rule"><h4>Confirm before dispatch</h4><p>WhatsApp confirmation and address check on non-prepaid orders.</p></div>
+ <div class="rule"><h4>Pin code blocks</h4><p>Shiprocket’s high-RTO pin codes blocked for full COD to start.</p></div>
+ <div class="rule"><h4>Fit before order</h4><p>Assist answers size questions with Surma’s own guide.</p></div>
+ <div class="rule"><h4>Exchange first</h4><p>Post-delivery fit check offers an exchange before a refund.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="suite"><div class="wrap">
+<div class="sec"><span class="eyeb">The fastrr suite</span><h2>Everything in the stories, <em>in one table.</em></h2></div>
+<div class="tblw"><table><thead><tr><th>Product</th><th>What it does for Surma</th><th>In the story</th></tr></thead><tbody>
+<tr><td>fastrr Identify</td><td>Recognises 45–55% of anonymous visitors, across 220M+ addresses and 1B+ data points</td><td>Aditi from a reel · Meera’s sister</td></tr>
+<tr><td>fastrr Signals</td><td>26+ buyer tags: occasion, taste, waitlist, timing, payment</td><td>All three women</td></tr>
+<tr><td>fastrr Engage</td><td>Back-in-stock, early access, cart recovery, fit checks, app invites, win-back, Meta retargeting</td><td>Aditi’s restock · Kavya’s fit check · Meera’s drop</td></tr>
+<tr><td>fastrr Assist</td><td>24/7 answers on fit, fabric, delivery and exchanges from Surma’s content</td><td>Kavya’s size question</td></tr>
+<tr><td>EDD engine</td><td>98% accurate delivery dates on product page and checkout, powered by shipping intelligence from 8 lakh orders a day</td><td>Aditi’s Friday delivery</td></tr>
+<tr><td>fastrr Checkout</td><td>98% address pre-fill, Quick Pay, Partial COD, Pay After Delivery</td><td>All three checkouts</td></tr>
+<tr><td>RTO rules</td><td>Risk scoring, pin code blocks, confirmation before dispatch</td><td>Kavya’s first order</td></tr>
+<tr><td>fastrr AI Studio</td><td>AI reels and ad creatives for every new design and segment</td><td>The reel that brought Aditi in</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec"><span class="eyeb">Already live</span><h2>Brands seeing it <em>work.</em></h2></div>
+<div class="proof">
+ <div class="pf"><b>+17%</b><h4>Rare Rabbit</h4><p>Higher checkout conversion</p></div>
+ <div class="pf"><b>24→14%</b><h4>A fashion brand</h4><p>Lower RTO</p></div>
+ <div class="pf"><b>80→92%</b><h4>Fixderma</h4><p>Higher prepaid share</p></div>
+ <div class="pf"><b>+135%</b><h4>Blue Nectar</h4><p>More orders</p></div>
+ <div class="pf"><b>1,000+</b><h4>The Hatke</h4><p>Carts recovered at 8.1% conversion</p></div>
+</div>
+<p class="note">Checkout abandonment falls from 28% to 19% with Pay After Delivery; PDP-to-cart lift of 12–22% with fastrr on product pages.</p>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap">
+<div class="cta"><span class="eyeb">Next step</span><h2>See it on <em>Surma’s own</em> shoppers.</h2><p class="l">A 30-minute walkthrough on surma.in: how many visitors we’d identify, how much sold-out demand is waiting by design and size, and where COD and returns are costing you.</p>
+<div class="steps">
+ <div><span>01</span><h3>Demo</h3><p>Identify, Signals, Engage, Assist, EDD and Checkout, shown on Surma’s store.</p></div>
+ <div><span>02</span><h3>Free audit</h3><p>Share recent traffic and order data; we estimate identified visitors, waitlist demand and COD risk.</p></div>
+ <div><span>03</span><h3>Pilot</h3><p>Go live with back-in-stock, early access and checkout rules, reviewed together every week.</p></div>
+</div></div>
+</div></section>
+
+<footer><div class="wrap">
+<p>fastrr by Shiprocket · Prepared for Surma · December 2026</p>
+<p>Aditi, Kavya and Meera are composite shoppers. UI mockups, timings, addresses, risk-check values and tag values are illustrative. Design names, prices, free shipping, COD, 10-day returns or exchanges, the app offer and gift cards are from surma.in in December 2026 and may change. Assist answers only from Surma’s own product and policy content. Messages go only to shoppers who have opted in. Performance figures come from fastrr’s live brand base and vary by business and setup. Commercials are shared separately.</p>
+</div></footer>
+
+<script>
+function show(k){document.querySelectorAll('.persona').forEach(e=>e.classList.toggle('on',e.id==='p-'+k));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));if(history.replaceState)history.replaceState(null,'','#'+k)}
+(function(){var h=location.hash.slice(1);if(['aditi','kavya','meera'].indexOf(h)>-1){show(h);setTimeout(function(){document.getElementById('shoppers').scrollIntoView()},50)}})();
+</script>
+</body>
+</html>
